@@ -9,6 +9,10 @@ import com.ijse.sg.dto.CustomerDTO;
 import com.ijse.sg.entity.CustomerEntity;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -42,4 +46,78 @@ public class CustomerDAOImpl {
             return false;   
     }
     
+    
+    public boolean updateCustomer(CustomerEntity customerEntity) throws Exception {
+            boolean rs = false;
+
+            Connection conn = DBConnection.getInstance().getConnection();
+            
+            if(conn!=null) {
+                
+                String sql = "UPDATE customers SET name=?, email=?, address=? WHERE id=?";
+                
+                PreparedStatement stm = conn.prepareStatement(sql);
+                
+                stm.setString(1, customerEntity.getName());
+                stm.setString(2, customerEntity.getEmail());
+                stm.setString(3, customerEntity.getAddress());
+                stm.setInt(4, customerEntity.getId());
+                
+                int result = stm.executeUpdate(sql);
+                
+                rs = result > 0;
+            }
+            
+            return rs;
+    }
+    
+    public boolean deleteCustomer(int id) throws Exception {
+            boolean rs = false;
+        
+            Connection conn = DBConnection.getInstance().getConnection();
+            
+            if(conn!=null) {
+                
+                String sql = "DELETE FROM customers WHERE id=?";
+            
+                PreparedStatement stm = conn.prepareStatement(sql);
+                
+                stm.setInt(1, id);
+                
+                int result = stm.executeUpdate(sql);
+                
+                rs = result > 0;
+                
+            }
+      
+            return rs;
+    }
+    
+    public List<CustomerEntity> getAllCustomers() throws Exception {
+    
+            List<CustomerEntity> entities = new ArrayList<>();
+            Connection conn = DBConnection.getInstance().getConnection();
+            
+            if(conn!=null) {
+                
+                String sql = "SELECT * FROM customers";
+                
+                Statement stm = conn.createStatement();
+                
+                ResultSet result = stm.executeQuery(sql);
+            
+                while(result.next()) {
+                    int id = result.getInt("id");
+                    String name = result.getString("name");
+                    String email = result.getString("email");
+                    String address = result.getString("address");
+                    
+                    CustomerEntity customerEntity = new CustomerEntity(id, name, email, address);
+                    entities.add(customerEntity);
+                }
+            }
+        
+            return entities;
+        
+    }
 }

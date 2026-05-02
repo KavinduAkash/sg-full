@@ -26,7 +26,7 @@ public class CustomerController {
     
     public boolean saveCustomer(CustomerDTO dto) throws Exception {
         
-        CustomerEntity customerEntity = new CustomerEntity(dto.getId(), dto.getName(), dto.getEmail(), dto.getAddress());
+        CustomerEntity customerEntity = convertCustomerDTOToCustomerEntity(dto);
         
         boolean result = customerDAOImpl.saveCustomer(customerEntity);
         return result;
@@ -35,80 +35,41 @@ public class CustomerController {
     
     public boolean updateCustomer(CustomerDTO dto) throws Exception {
         
-            boolean rs = false;
-
-            Connection conn = DBConnection.getInstance().getConnection();
-            
-            if(conn!=null) {
-                
-                String sql = "UPDATE customers SET name=?, email=?, address=? WHERE id=?";
-                
-                PreparedStatement stm = conn.prepareStatement(sql);
-                
-                stm.setString(1, dto.getName());
-                stm.setString(2, dto.getEmail());
-                stm.setString(3, dto.getAddress());
-                stm.setInt(4, dto.getId());
-                
-                int result = stm.executeUpdate(sql);
-                
-                rs = result > 0;
-            }
-            
-            return rs;
-            
+        CustomerEntity customerEntity = convertCustomerDTOToCustomerEntity(dto);
+        
+        boolean result = customerDAOImpl.updateCustomer(customerEntity);
+        return result;
+        
     }
     
     public boolean deleteCustomer(int id) throws Exception {
         
-        boolean rs = false;
-        
-            Connection conn = DBConnection.getInstance().getConnection();
-            
-            if(conn!=null) {
-                
-                String sql = "DELETE FROM customers WHERE id=?";
-            
-                PreparedStatement stm = conn.prepareStatement(sql);
-                
-                stm.setInt(1, id);
-                
-                int result = stm.executeUpdate(sql);
-                
-                rs = result > 0;
-                
-            }
-      
-            return rs;
+        boolean result = customerDAOImpl.deleteCustomer(id);
+        return result;
         
     }
     
     public List<CustomerDTO> getCustomers() throws Exception {
                
-        List<CustomerDTO> dtos = new ArrayList<>();
-            Connection conn = DBConnection.getInstance().getConnection();
-            
-            if(conn!=null) {
-                
-                String sql = "SELECT * FROM customers";
-                
-                Statement stm = conn.createStatement();
-                
-                ResultSet result = stm.executeQuery(sql);
-            
-                while(result.next()) {
-                    int id = result.getInt("id");
-                    String name = result.getString("name");
-                    String email = result.getString("email");
-                    String address = result.getString("address");
-                    
-                    CustomerDTO dto = new CustomerDTO(id, name, email, address);
-                    dtos.add(dto);
-                }
-            }
+        List<CustomerEntity> customerEntites = customerDAOImpl.getAllCustomers();
         
-            return dtos;
+        List<CustomerDTO> customerDTOs = new ArrayList<>();
+        
+        for(CustomerEntity customerEntity : customerEntites) {
+            CustomerDTO customerDTO = convertCustomerEntityToCustomerDTO(customerEntity);
+            customerDTOs.add(customerDTO);
+        }
+        
+        return customerDTOs;
             
+    }
+    
+    private CustomerEntity convertCustomerDTOToCustomerEntity(CustomerDTO dto) {
+        return new CustomerEntity(dto.getId(), dto.getName(), dto.getEmail(), dto.getAddress());
+    }
+    
+    private CustomerDTO convertCustomerEntityToCustomerDTO(CustomerEntity customerEntity) {
+        return new CustomerDTO(customerEntity.getId(), customerEntity.getName(), customerEntity.getEmail(), customerEntity.getAddress());
     }
     
 }
