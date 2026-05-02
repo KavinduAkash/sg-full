@@ -4,6 +4,8 @@
  */
 package com.ijse.sg;
 
+import com.ijse.sg.view.PointOfSale;
+
 /**
  *
  * @author kavinduakash
