@@ -4,10 +4,14 @@
  */
 package com.ijse.sg.controller;
 
-import com.ijse.sg.dao.ItemDAO;
-import com.ijse.sg.dao.impl.ItemDAOImpl;
+import com.ijse.sg.dao.CrudDAO;
+import com.ijse.sg.dao.DAOFactory;
+import com.ijse.sg.dao.custom.CustomerDAO;
+import com.ijse.sg.dao.custom.ItemDAO;
+import com.ijse.sg.dao.custom.impl.ItemDAOImpl;
 import com.ijse.sg.db.DBConnection;
 import com.ijse.sg.dto.ItemDTO;
+import com.ijse.sg.entity.CustomerEntity;
 import com.ijse.sg.entity.ItemEntity;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -21,8 +25,8 @@ import java.util.List;
  * @author kavinduakash
  */
 public class ItemController {
-    
-    private final ItemDAO itemDAO = new ItemDAOImpl();
+   
+    ItemDAO itemDAO = (ItemDAO)DAOFactory.getInstance().getDAO(DAOFactory.DAOType.ITEM);
     
     public boolean saveItem(ItemDTO dto) throws Exception {
         ItemEntity itemEntity = convertItemDTOToItemEntity(dto);
@@ -54,7 +58,7 @@ public class ItemController {
     }
     
     public ItemDTO getItemDetails(int id) throws Exception {
-        ItemEntity entity = itemDAO.searchItem(id);
+        ItemEntity entity = itemDAO.search(id);
         ItemDTO dto = convertItemEntityToItemDTO(entity);
         return dto;
     }

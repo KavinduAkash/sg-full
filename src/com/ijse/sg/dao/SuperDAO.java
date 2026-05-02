@@ -4,13 +4,10 @@
  */
 package com.ijse.sg.dao;
 
-import com.ijse.sg.entity.CustomerEntity;
-import java.util.List;
-
 /**
  *
  * @author kavinduakash
  */
-public interface CustomerDAO extends CrudDAO<CustomerEntity> {
+public interface SuperDAO {
     
 }

@@ -2,11 +2,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.ijse.sg.dao.impl;
+package com.ijse.sg.dao.custom.impl;
 
-import com.ijse.sg.dao.ItemDAO;
+import com.ijse.sg.dao.custom.CustomerDAO;
 import com.ijse.sg.db.DBConnection;
-import com.ijse.sg.dto.ItemDTO;
+import com.ijse.sg.dto.CustomerDTO;
+import com.ijse.sg.entity.CustomerEntity;
 import com.ijse.sg.entity.ItemEntity;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -19,86 +20,92 @@ import java.util.List;
  *
  * @author kavinduakash
  */
-public class ItemDAOImpl implements ItemDAO {
+public class CustomerDAOImpl implements CustomerDAO {
     
     @Override
-    public boolean save(ItemEntity itemEntity) throws Exception {
-            boolean rs = false;
-            
-            Connection conn = DBConnection.getInstance().getConnection();
+    public boolean save(CustomerEntity customerEntity) throws Exception {
+    
+        Connection conn = DBConnection.getInstance().getConnection();
             
             if(conn!=null) {
+                // =================  Prepared Statement ==================
                 
-                String sql = "INSERT INTO items(id, name, qty, unit_price) VALUES (?, ?, ?, ?)";
-            
+                String sql = "INSERT INTO customers(id, name, email, address) VALUES (?,?,?,?)";
+                
                 PreparedStatement stm = conn.prepareStatement(sql);
                 
-                stm.setInt(1, itemEntity.getId());
-                stm.setString(2, itemEntity.getName());
-                stm.setInt(3, itemEntity.getQty());
-                stm.setDouble(4, itemEntity.getPrice());
+                stm.setInt(1, customerEntity.getId());
+                stm.setString(2, customerEntity.getName());
+                stm.setString(3, customerEntity.getEmail());
+                stm.setString(4, customerEntity.getAddress());
+                
+                // =================  Prepared Statement ==================
                 
                 int result = stm.executeUpdate(sql);
-                
-                rs = result > 0;
+               
+                return result > 0;
             }
-            
-            return rs;
+       
+            return false;   
     }
     
     @Override
-    public boolean update(ItemEntity itemEntity) throws Exception {
+    public boolean update(CustomerEntity customerEntity) throws Exception {
             boolean rs = false;
-        
+
             Connection conn = DBConnection.getInstance().getConnection();
             
             if(conn!=null) {
-                String sql = "UPDATE items SET name=? ,qty=? ,unit_price=? WHERE id=?";
-            
+                
+                String sql = "UPDATE customers SET name=?, email=?, address=? WHERE id=?";
+                
                 PreparedStatement stm = conn.prepareStatement(sql);
                 
-                stm.setString(1, itemEntity.getName());
-                stm.setInt(2, itemEntity.getQty());
-                stm.setDouble(3, itemEntity.getPrice());
-                stm.setInt(4, itemEntity.getId());
+                stm.setString(1, customerEntity.getName());
+                stm.setString(2, customerEntity.getEmail());
+                stm.setString(3, customerEntity.getAddress());
+                stm.setInt(4, customerEntity.getId());
                 
                 int result = stm.executeUpdate(sql);
                 
                 rs = result > 0;
             }
-        
+            
             return rs;
     }
     
     @Override
     public boolean delete(int id) throws Exception {
             boolean rs = false;
-            
+        
             Connection conn = DBConnection.getInstance().getConnection();
             
             if(conn!=null) {
-                String sql = "DELETE FROM items WHERE id=?";
+                
+                String sql = "DELETE FROM customers WHERE id=?";
             
                 PreparedStatement stm = conn.prepareStatement(sql);
+                
                 stm.setInt(1, id);
                 
                 int result = stm.executeUpdate(sql);
                 
                 rs = result > 0;
+                
             }
-
+      
             return rs;
     }
     
     @Override
-    public List<ItemEntity> getAll() throws Exception {
-            List<ItemEntity> entities = new ArrayList<>();
-       
+    public List<CustomerEntity> getAll() throws Exception {
+    
+            List<CustomerEntity> entities = new ArrayList<>();
             Connection conn = DBConnection.getInstance().getConnection();
             
             if(conn!=null) {
                 
-                String sql = "SELECT * FROM items";
+                String sql = "SELECT * FROM customers";
                 
                 Statement stm = conn.createStatement();
                 
@@ -107,27 +114,27 @@ public class ItemDAOImpl implements ItemDAO {
                 while(result.next()) {
                     int id = result.getInt("id");
                     String name = result.getString("name");
-                    int qty = result.getInt("qty");
-                    double price = result.getDouble("unit_price");
+                    String email = result.getString("email");
+                    String address = result.getString("address");
                     
-                    ItemEntity entity = new ItemEntity(id, name, qty, price);
-                    entities.add(entity);
+                    CustomerEntity customerEntity = new CustomerEntity(id, name, email, address);
+                    entities.add(customerEntity);
                 }
-                
             }
         
             return entities;
+        
     }
-    
+
     @Override
-    public ItemEntity searchItem(int id) throws Exception {
-            ItemEntity entity = null;
+    public CustomerEntity search(int id) throws Exception {
+        CustomerEntity entity = null;
         
             Connection conn = DBConnection.getInstance().getConnection();
             
             if(conn!=null) {
                 
-                String sql = "SELECT * FROM items WHERE id=?";
+                String sql = "SELECT * FROM customers WHERE id=?";
                 
                 PreparedStatement stm = conn.prepareStatement(sql);
                 stm.setInt(1, id);
@@ -135,17 +142,20 @@ public class ItemDAOImpl implements ItemDAO {
                 ResultSet result = stm.executeQuery(sql);
             
                 while(result.next()) {
-                    int itemId = result.getInt("id");
+                    int cid = result.getInt("id");
                     String name = result.getString("name");
-                    int qty = result.getInt("qty");
-                    double price = result.getDouble("unit_price");
+                    String email = result.getString("email");
+                    String address = result.getString("address");
                     
-                    entity = new ItemEntity(itemId, name, qty, price);
+                    entity = new CustomerEntity(cid, name, email, address);
                 }
                 
             }
         
             return entity;
     }
+    
+    
+    
     
 }

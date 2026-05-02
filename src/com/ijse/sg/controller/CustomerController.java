@@ -4,8 +4,10 @@
  */
 package com.ijse.sg.controller;
 
-import com.ijse.sg.dao.CustomerDAO;
-import com.ijse.sg.dao.impl.CustomerDAOImpl;
+import com.ijse.sg.dao.CrudDAO;
+import com.ijse.sg.dao.DAOFactory;
+import com.ijse.sg.dao.custom.CustomerDAO;
+import com.ijse.sg.dao.custom.impl.CustomerDAOImpl;
 import com.ijse.sg.db.DBConnection;
 import com.ijse.sg.dto.CustomerDTO;
 import com.ijse.sg.entity.CustomerEntity;
@@ -23,7 +25,10 @@ import java.util.List;
  */
 public class CustomerController {
     
-     private final CustomerDAO customerDAO = new CustomerDAOImpl();
+     //private final CrudDAO<CustomerEntity> customerDAO = new CustomerDAOImpl();
+     
+     CustomerDAO customerDAO = (CustomerDAO)DAOFactory.getInstance().getDAO(DAOFactory.DAOType.CUSTOMER);
+   
     
     public boolean saveCustomer(CustomerDTO dto) throws Exception {
         
