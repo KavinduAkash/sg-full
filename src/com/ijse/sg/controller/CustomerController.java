@@ -5,6 +5,7 @@
 package com.ijse.sg.controller;
 
 import com.ijse.sg.dao.CustomerDAOImpl;
+import com.ijse.sg.dao.CustomerDAOImpl2;
 import com.ijse.sg.db.DBConnection;
 import com.ijse.sg.dto.CustomerDTO;
 import com.ijse.sg.entity.CustomerEntity;
@@ -22,7 +23,8 @@ import java.util.List;
  */
 public class CustomerController {
     
-    private final CustomerDAOImpl customerDAOImpl = new CustomerDAOImpl();
+    // private final CustomerDAOImpl customerDAOImpl = new CustomerDAOImpl();
+    private final CustomerDAOImpl2 customerDAOImpl = new CustomerDAOImpl2();
     
     public boolean saveCustomer(CustomerDTO dto) throws Exception {
         
