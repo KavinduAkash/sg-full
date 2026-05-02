@@ -18,8 +18,9 @@ import java.util.List;
  *
  * @author kavinduakash
  */
-public class ItemDAOImpl {
+public class ItemDAOImpl implements ItemDAO {
     
+    @Override
     public boolean saveItem(ItemEntity itemEntity) throws Exception {
             boolean rs = false;
             
@@ -44,6 +45,7 @@ public class ItemDAOImpl {
             return rs;
     }
     
+    @Override
     public boolean updateItem(ItemEntity itemEntity) throws Exception {
             boolean rs = false;
         
@@ -67,6 +69,7 @@ public class ItemDAOImpl {
             return rs;
     }
     
+    @Override
     public boolean deleteItem(int id) throws Exception {
             boolean rs = false;
             
@@ -86,6 +89,7 @@ public class ItemDAOImpl {
             return rs;
     }
     
+    @Override
     public List<ItemEntity> getAllItem() throws Exception {
             List<ItemEntity> entities = new ArrayList<>();
        
@@ -114,6 +118,7 @@ public class ItemDAOImpl {
             return entities;
     }
     
+    @Override
     public ItemEntity searchItem(int id) throws Exception {
             ItemEntity entity = null;
         

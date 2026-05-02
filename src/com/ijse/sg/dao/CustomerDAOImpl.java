@@ -18,8 +18,9 @@ import java.util.List;
  *
  * @author kavinduakash
  */
-public class CustomerDAOImpl {
+public class CustomerDAOImpl implements CustomerDAO {
     
+    @Override
     public boolean saveCustomer(CustomerEntity customerEntity) throws Exception {
     
         Connection conn = DBConnection.getInstance().getConnection();
@@ -46,7 +47,7 @@ public class CustomerDAOImpl {
             return false;   
     }
     
-    
+    @Override
     public boolean updateCustomer(CustomerEntity customerEntity) throws Exception {
             boolean rs = false;
 
@@ -71,6 +72,7 @@ public class CustomerDAOImpl {
             return rs;
     }
     
+    @Override
     public boolean deleteCustomer(int id) throws Exception {
             boolean rs = false;
         
@@ -93,6 +95,7 @@ public class CustomerDAOImpl {
             return rs;
     }
     
+    @Override
     public List<CustomerEntity> getAllCustomers() throws Exception {
     
             List<CustomerEntity> entities = new ArrayList<>();
@@ -120,4 +123,6 @@ public class CustomerDAOImpl {
             return entities;
         
     }
+    
+    
 }
