@@ -11,10 +11,6 @@ import java.util.List;
  *
  * @author kavinduakash
  */
-public interface ItemDAO {
-    public boolean saveItem(ItemEntity itemEntity) throws Exception;
-    public boolean updateItem(ItemEntity itemEntity) throws Exception;
-    public boolean deleteItem(int id) throws Exception;
-    public List<ItemEntity> getAllItem() throws Exception;
+public interface ItemDAO extends CrudDAO<ItemEntity> {  
     public ItemEntity searchItem(int id) throws Exception;
 }

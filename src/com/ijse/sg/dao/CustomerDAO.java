@@ -11,9 +11,6 @@ import java.util.List;
  *
  * @author kavinduakash
  */
-public interface CustomerDAO {
-    public boolean saveCustomer(CustomerEntity customerEntity) throws Exception;
-    public boolean updateCustomer(CustomerEntity customerEntity) throws Exception;
-    public boolean deleteCustomer(int id) throws Exception;
-    public List<CustomerEntity> getAllCustomers() throws Exception;
+public interface CustomerDAO extends CrudDAO<CustomerEntity> {
+    
 }

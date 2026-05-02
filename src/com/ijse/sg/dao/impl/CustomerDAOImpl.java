@@ -2,8 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.ijse.sg.dao;
+package com.ijse.sg.dao.impl;
 
+import com.ijse.sg.dao.CustomerDAO;
 import com.ijse.sg.db.DBConnection;
 import com.ijse.sg.dto.CustomerDTO;
 import com.ijse.sg.entity.CustomerEntity;
@@ -21,7 +22,7 @@ import java.util.List;
 public class CustomerDAOImpl implements CustomerDAO {
     
     @Override
-    public boolean saveCustomer(CustomerEntity customerEntity) throws Exception {
+    public boolean save(CustomerEntity customerEntity) throws Exception {
     
         Connection conn = DBConnection.getInstance().getConnection();
             
@@ -48,7 +49,7 @@ public class CustomerDAOImpl implements CustomerDAO {
     }
     
     @Override
-    public boolean updateCustomer(CustomerEntity customerEntity) throws Exception {
+    public boolean update(CustomerEntity customerEntity) throws Exception {
             boolean rs = false;
 
             Connection conn = DBConnection.getInstance().getConnection();
@@ -73,7 +74,7 @@ public class CustomerDAOImpl implements CustomerDAO {
     }
     
     @Override
-    public boolean deleteCustomer(int id) throws Exception {
+    public boolean delete(int id) throws Exception {
             boolean rs = false;
         
             Connection conn = DBConnection.getInstance().getConnection();
@@ -96,7 +97,7 @@ public class CustomerDAOImpl implements CustomerDAO {
     }
     
     @Override
-    public List<CustomerEntity> getAllCustomers() throws Exception {
+    public List<CustomerEntity> getAll() throws Exception {
     
             List<CustomerEntity> entities = new ArrayList<>();
             Connection conn = DBConnection.getInstance().getConnection();
