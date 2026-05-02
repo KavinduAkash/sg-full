@@ -10,6 +10,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.sql.PreparedStatement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,10 +25,24 @@ public class CustomerController {
             Connection conn = DBConnection.getInstance().getConnection();
             
             if(conn!=null) {
-                
+                /*
                 String sql = "INSERT INTO customers(id, name, email, address) VALUES (" + dto.getId() + ", '" + dto.getName() + "', '"+ dto.getEmail() +"', '" + dto.getAddress() + "')";
             
                 Statement stm = conn.createStatement();
+                */
+                
+                // =================  Prepared Statement ==================
+                
+                String sql = "INSERT INTO customers(id, name, email, address) VALUES (?,?,?,?)";
+                
+                PreparedStatement stm = conn.prepareStatement(sql);
+                
+                stm.setInt(1, dto.getId());
+                stm.setString(2, dto.getName());
+                stm.setString(3, dto.getEmail());
+                stm.setString(4, dto.getAddress());
+                
+                // =================  Prepared Statement ==================
                 
                 int result = stm.executeUpdate(sql);
                
@@ -45,11 +60,15 @@ public class CustomerController {
             Connection conn = DBConnection.getInstance().getConnection();
             
             if(conn!=null) {
-                System.out.println("Connected!!!");
                 
-                String sql = "UPDATE customers SET name='" + dto.getName() + "', email='" + dto.getEmail() + "', address='" + dto.getAddress() + "' WHERE id=" + dto.getId();
-            
-                Statement stm = conn.createStatement();
+                String sql = "UPDATE customers SET name=?, email=?, address=? WHERE id=?";
+                
+                PreparedStatement stm = conn.prepareStatement(sql);
+                
+                stm.setString(1, dto.getName());
+                stm.setString(2, dto.getEmail());
+                stm.setString(3, dto.getAddress());
+                stm.setInt(4, dto.getId());
                 
                 int result = stm.executeUpdate(sql);
                 
@@ -67,11 +86,12 @@ public class CustomerController {
             Connection conn = DBConnection.getInstance().getConnection();
             
             if(conn!=null) {
-                System.out.println("Connected!!!");
                 
-                String sql = "DELETE FROM customers WHERE id=" + id;
+                String sql = "DELETE FROM customers WHERE id=?";
             
-                Statement stm = conn.createStatement();
+                PreparedStatement stm = conn.prepareStatement(sql);
+                
+                stm.setInt(1, id);
                 
                 int result = stm.executeUpdate(sql);
                 
