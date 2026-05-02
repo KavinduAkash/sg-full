@@ -4,6 +4,7 @@
  */
 package com.ijse.sg.controller;
 
+import com.ijse.sg.dao.CustomerDAO;
 import com.ijse.sg.dao.CustomerDAOImpl;
 import com.ijse.sg.db.DBConnection;
 import com.ijse.sg.dto.CustomerDTO;
@@ -22,13 +23,13 @@ import java.util.List;
  */
 public class CustomerController {
     
-     private final CustomerDAOImpl customerDAOImpl = new CustomerDAOImpl();
+     private final CustomerDAO customerDAO = new CustomerDAOImpl();
     
     public boolean saveCustomer(CustomerDTO dto) throws Exception {
         
         CustomerEntity customerEntity = convertCustomerDTOToCustomerEntity(dto);
         
-        boolean result = customerDAOImpl.saveCustomer(customerEntity);
+        boolean result = customerDAO.saveCustomer(customerEntity);
         return result;
             
     }
@@ -37,21 +38,21 @@ public class CustomerController {
         
         CustomerEntity customerEntity = convertCustomerDTOToCustomerEntity(dto);
         
-        boolean result = customerDAOImpl.updateCustomer(customerEntity);
+        boolean result = customerDAO.updateCustomer(customerEntity);
         return result;
         
     }
     
     public boolean deleteCustomer(int id) throws Exception {
         
-        boolean result = customerDAOImpl.deleteCustomer(id);
+        boolean result = customerDAO.deleteCustomer(id);
         return result;
         
     }
     
     public List<CustomerDTO> getCustomers() throws Exception {
                
-        List<CustomerEntity> customerEntites = customerDAOImpl.getAllCustomers();
+        List<CustomerEntity> customerEntites = customerDAO.getAllCustomers();
         
         List<CustomerDTO> customerDTOs = new ArrayList<>();
         

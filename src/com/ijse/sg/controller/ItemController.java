@@ -4,6 +4,7 @@
  */
 package com.ijse.sg.controller;
 
+import com.ijse.sg.dao.ItemDAO;
 import com.ijse.sg.dao.ItemDAOImpl;
 import com.ijse.sg.db.DBConnection;
 import com.ijse.sg.dto.ItemDTO;
@@ -21,27 +22,27 @@ import java.util.List;
  */
 public class ItemController {
     
-    private final ItemDAOImpl itemDAOImpl = new ItemDAOImpl();
+    private final ItemDAO itemDAO = new ItemDAOImpl();
     
     public boolean saveItem(ItemDTO dto) throws Exception {
         ItemEntity itemEntity = convertItemDTOToItemEntity(dto);
-        boolean result = itemDAOImpl.saveItem(itemEntity);
+        boolean result = itemDAO.saveItem(itemEntity);
         return result;
     }
     
     public boolean updateItem(ItemDTO dto) throws Exception {
         ItemEntity itemEntity = convertItemDTOToItemEntity(dto);
-        boolean result = itemDAOImpl.updateItem(itemEntity);
+        boolean result = itemDAO.updateItem(itemEntity);
         return result;
     }
     
     public boolean deleteItem(int id) throws Exception {
-        boolean result = itemDAOImpl.deleteItem(id);
+        boolean result = itemDAO.deleteItem(id);
         return result;
     }
     
     public List<ItemDTO> getItems() throws Exception {
-        List<ItemEntity> itemEntities = itemDAOImpl.getAllItem();
+        List<ItemEntity> itemEntities = itemDAO.getAllItem();
         
         List<ItemDTO> itemDTOs = new ArrayList<>();
         for(ItemEntity entity : itemEntities) {
@@ -53,7 +54,7 @@ public class ItemController {
     }
     
     public ItemDTO getItemDetails(int id) throws Exception {
-        ItemEntity entity = itemDAOImpl.searchItem(id);
+        ItemEntity entity = itemDAO.searchItem(id);
         ItemDTO dto = convertItemEntityToItemDTO(entity);
         return dto;
     }
